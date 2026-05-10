@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projek Sejarah - Pahlawan Wanita Aceh</title>
+    
+   
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+     
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #1f49a7;
+            color: #efe7d2; 
+            overflow-x: hidden;
+        }
+
+      
+        nav {
+            width: 100%;
+            padding: 20px 80px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: flex-end;
+            gap: 40px;
+            background: rgba(31, 73, 167, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(239, 231, 210, 0.1);
+            transition: 0.4s ease;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #ffffff;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+   
+        section {
+            min-height: 100vh;
+            padding: 140px 80px 80px;
+        }
+
+        .home {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+        }
+
+        .home-image-container {
+            width: 45%;
+            position: relative;
+        }
+
+        .home img {
+            width: 100%;
+            height: 80vh;
+            object-fit: cover;
+            filter: grayscale(100%);
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            transition: 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .home img:hover {
+            filter: grayscale(0%);
+            transform: scale(1.03);
+        }
+
+        .home-text {
+            width: 50%;
+        }
+
+        .home-text h1 {
+            font-family: 'Anton', sans-serif;
+            font-size: clamp(30px, 8vw, 100px);
+            line-height: 1,0;
+            color: #ffffff;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+
+        .home-text p {
+            font-size: 18px;
+            line-height: 1.8;
+            opacity: 0.85;
+            max-width: 90%;
+        }
+
+        .perang {
+            background: #efe7d2;
+            color: #1f49a7;
+            padding: 0;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .perang-hero {
+            position: relative;
+            width: 100%;
+            height: 700px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .perang-hero img {
+           
+
+            width: 100%;
+            height: 75%;
+            object-fit: cover;
+            margin-top: -220px;
+            filter: grayscale(100%) blur(1.5px) brightness(0.7);
+            -webkit-mask-image: radial-gradient(circle, black 40%, transparent 90%);
+            mask-image: radial-gradient(circle, black 40%, transparent 90%);
+        }
+
+        .perang-hero h1 {
+            position:absolute;
+            top:30%;
+            left:34%;
+            transform:translate(-50%, -50%);
+            font-family:'Anton', sans-serif;
+            font-size:clamp(50px, 12vw, 100px);
+            color:#1f49a7;
+            z-index:10;
+            line-height:1;
+            letter-spacing:-3px;
+            text-shadow:0 10px 40px rgba(0,0,0,0.1);
+        }
+        .perang-content {
+            padding: 100px 80px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+         .perang-content p {
+            font-size: 22px;
+            line-height: 1.3;
+            font-weight: 400;
+            gap: 100px;
+            margin-top: -230px;
+            text-align: center;
+
+            width:140%;
+            position:relative;
+            left:50%;
+            transform:translateX(-50%);
+        }
+
+    
+
+        .tokoh-title {
+            text-align: center;
+            margin-bottom: 100px;
+        }
+
+        .tokoh-title h1 {
+            font-family: 'Anton', sans-serif;
+            font-size: clamp(50px, 10vw, 120px);
+            color: #ffffff;
+        }
+
+        .tokoh-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            align-items: center;
+        }
+
+        .tokoh-grid.reverse {
+            direction: rtl;
+        }
+
+        .tokoh-grid.reverse .tokoh-text {
+            direction: ltr;
+        }
+
+        .tokoh-image {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            filter: grayscale(100%);
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            transition: 0.4s;
+        }
+
+        .tokoh-image:hover {
+            filter: grayscale(0%);
+        }
+
+        .tokoh-text p {
+            font-size: 22px;
+            line-height: 2;
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+
+       
+        footer {
+            background: #111111;
+            padding: 60px 80px;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        footer p {
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0.6;
+        }
+
+        @media (max-width: 1024px) {
+            nav { padding: 20px 40px; }
+            section { padding: 120px 40px 60px; }
+            .home { flex-direction: column-reverse; text-align: center; }
+            .home-image-container, .home-text { width: 100%; }
+            .home-text h1 { font-size: 70px; }
+            .tokoh-grid { grid-template-columns: 1fr; gap: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="main-nav">
+        <a href="#home">Home</a>
+        <a href="#perang">Perang Aceh</a>
+        <a href="#dhien">Cut Nyak Dhien</a>
+        <a href="#meutia">Cut Nyak Meutia</a>
+    </nav>
+
+    <section class="home" id="home">
+        <div class="home-image-container" data-aos="fade-right">
+            <img src="asset/perang.jpeg" alt="Aceh History">
+        </div>
+        <div class="home-text" data-aos="fade-left">
+            <h1>Projek<br>Sejarah</h1>
+            <p>
+                Website ini membahas perjuangan para pahlawan wanita Aceh, yaitu Cut Nyak Dhien dan Cut Nyak Meutia dalam melawan penjajahan Belanda. Semangat perjuangan, keberanian, dan pengorbanan mereka menjadi teladan bagi generasi muda Indonesia.
+            </p>
+        </div>
+    </section>
+
+    <section class="perang" id="perang">
+        <div class="perang-hero">
+            <img src="asset/perangAceh.jpeg" alt="Ilustrasi Perang Aceh" data-aos="zoom-out">
+            <h1 data-aos="fade-up" data-aos-delay="300">PERANG ACEH</h1>
+        </div>
+        <div class="perang-content" data-aos="fade-up">
+            <p>
+                <b>Perang Aceh (1873–1912) merupakan salah satu konflik terlama dan paling berdarah dalam sejarah kolonial Belanda.</b> 
+                    Perang ini dipicu oleh ambisi Belanda untuk menguasai seluruh Sumatera melalui Traktat Sumatra 1871, yang melanggar kedaulatan Kesultanan Aceh. Perlawanan rakyat Aceh sangat sengit karena didorong oleh semangat jihad dan struktur masyarakat yang solid di bawah pimpinan ulama serta bangsawan (uleebalang). Meskipun Belanda sempat menguasai Istana Dalam pada 1874, perang beralih menjadi perang gerilya di hutan-hutan yang menguras kas keuangan Belanda. Konflik baru mulai mereda setelah Belanda menerapkan strategi drastis berdasarkan saran Snouck Hurgronje, yaitu memecah belah kekuatan ulama dan bangsawan serta menggunakan pasukan khusus Marechaussee untuk pengejaran tanpa henti.
+</p>
+        </div>
+    </section>
+
+    <section id="dhien">
+        <div class="tokoh-title" data-aos="fade-up">
+            <h1>CUT NYAK DHIEN</h1>
+        </div>
+        <div class="tokoh-grid">
+            <div class="tokoh-text" data-aos="fade-right">
+                <p>
+                    Cut Nyak Dhien adalah pahlawan nasional wanita Indonesia yang lahir di Lampadang, Aceh pada tahun 1848. Ia berasal dari keluarga bangsawan Aceh dan dikenal memiliki semangat juang yang tinggi.
+                </p>
+                <p>
+                    Setelah suaminya gugur melawan Belanda, Cut Nyak Dhien memimpin perjuangan rakyat Aceh bersama Teuku Umar. Ia terus melakukan perlawanan meskipun kondisi pasukannya semakin melemah.
+                </p>
+                <p>
+                    Keteguhan hati, keberanian, dan semangat perjuangan Cut Nyak Dhien menjadi inspirasi bagi bangsa Indonesia hingga saat ini. Beliau diasingkan ke Sumedang hingga wafat pada tahun 1908.
+                </p>
+            </div>
+            <img src="asset/cutNyakDien.jpeg" class="tokoh-image" alt="Cut Nyak Dhien" data-aos="fade-left">
+        </div>
+    </section>
+
+  
+    <section id="meutia">
+        <div class="tokoh-title" data-aos="fade-up">
+            <h1>CUT NYAK MEUTIA</h1>
+        </div>
+        <div class="tokoh-grid reverse">
+            <div class="tokoh-text" data-aos="fade-left">
+                <p>
+                    Cut Nyak Meutia adalah pahlawan nasional dari Aceh yang lahir pada tahun 1870 di Aceh Utara. Ia dikenal sebagai wanita yang memiliki keberanian dan semangat juang tinggi.
+                </p>
+                <p>
+                    Bersama suaminya, Teuku Tjik Tunong, ia melawan Belanda dengan penuh semangat. Setelah suaminya gugur, Cut Nyak Meutia tetap melanjutkan perjuangan di medan perang.
+                </p>
+                <p>
+                    Ia terus melakukan perlawanan hingga akhirnya gugur pada tahun 1910 dalam pertempuran melawan Belanda. Cut Nyak Meutia menjadi simbol keberanian perempuan Aceh dalam mempertahankan tanah air.
+                </p>
+            </div>
+            <img src="asset/cutNyakMuti.jpeg" class="tokoh-image" alt="Cut Nyak Meutia" data-aos="fade-right">
+        </div>
+    </section>
+
+   
+    <footer>
+        <p>Projek Sejarah &bull; Pahlawan Wanita Aceh &bull; &copy; 2026</p>
+    </footer>
+
+  
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+       
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 150
+        });
+
+        const nav = document.getElementById('main-nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                nav.style.padding = '15px 80px';
+                nav.style.background = 'rgba(31, 73, 167, 0.95)';
+            } else {
+                nav.style.padding = '20px 80px';
+                nav.style.background = 'rgba(31, 73, 167, 0.85)';
+            }
+        });
+    </script>
+</body>
+</html>
